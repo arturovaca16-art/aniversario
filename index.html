@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>S & B — Nuestra Historia</title>
+    <style>
+        :root { --bg: #05020d; --pink: #ff4d88; --white: #ffffff; }
+        body { margin: 0; background: var(--bg); color: var(--white); font-family: 'Segoe UI', sans-serif; overflow: hidden; height: 100vh; }
+        .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 1.5s ease; pointer-events: none; }
+        .active { opacity: 1; pointer-events: all; }
+        
+        #cinematic-photo { width: 100%; height: 100%; object-fit: cover; animation: slowZoom 8s infinite alternate; }
+        @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.05); } }
+        
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(15px); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        button { background: var(--pink); border: none; padding: 20px 40px; color: white; border-radius: 50px; font-weight: bold; cursor: pointer; }
+        
+        #letter-container { width: 80%; max-width: 600px; font-size: 1.2rem; line-height: 1.6; text-align: left; }
+        .cursor::after { content: '|'; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div id="scene-intro" class="scene active">
+    <div class="glass">
+        <h1>❤️ S & B ❤️</h1>
+        <button onclick="startExperience()">✨ Comenzar nuestra historia</button>
+    </div>
+</div>
+
+<div id="scene-counter" class="scene">
+    <div class="glass">
+        <h2>Todo comenzó un...</h2>
+        <h3 id="timer-display">Calculando...</h3>
+    </div>
+</div>
+
+<div id="scene-film" class="scene">
+    <img id="cinematic-photo" src="" alt="Film">
+    <p id="film-caption" style="position:absolute; bottom:10%; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px;"></p>
+</div>
+
+<div id="scene-letter" class="scene">
+    <div id="letter-container"><span id="letter-text"></span><span class="cursor"></span></div>
+</div>
+
+<div id="scene-end" class="scene">
+    <h1 id="end-title">❤️ TE AMO ❤️</h1>
+    <p id="end-subtitle"></p>
+</div>
+
+<audio id="audio" src="CANCION.mp3"></audio>
+
+<script>
+    const captions = [
+        "Aquí empezó una historia que jamás imaginé vivir.", "Gracias por aparecer en mi vida.", "Cada abrazo tuyo siempre será mi lugar favorito.",
+        "Siempre volvería a elegirte.", "Nuestro mejor recuerdo todavía está por llegar.", "Contigo todo es magia.", "Eres mi calma en la tormenta.",
+        "Gracias por cada sonrisa compartida.", "Eres mi casualidad favorita.", "Caminar a tu lado es el mejor regalo.", "Nuestra complicidad es única.",
+        "Te amo por lo que eres y por lo que soy cuando estoy contigo.", "Juntos somos invencibles.", "Eres mi lugar seguro.", "Gracias por tanto amor.",
+        "Mi hogar siempre será contigo.", "No hay distancia que apague lo que siento.", "Eres mi sueño hecho realidad.", "Por mil años más a tu lado.", "Te elijo hoy y siempre."
+    ];
+
+    const carta = `Feliz 2 años y 3 meses ❤️, 821 días a tu lado 💘\n\nY la verdad… solo puedo darte las gracias 🫶\n\nPor cada momento que hemos compartido, por las risas, los abrazos, los sueños y también por las dificultades que hemos sabido enfrentar juntos. Porque, a pesar de todo, aquí seguimos, eligiéndonos cada día. ❤️\n\nGracias por tu paciencia, por tu cariño, por entenderme incluso cuando no soy fácil, por acompañarme y por hacer que cada día a tu lado tenga un significado especial. 👫\n\nSigo amándote, admirándote y valorando todo lo que hemos construido. 💞\n\nNo tenemos una relación perfecta, pero tenemos una relación verdadera, llena de amor, respeto y ganas de seguir creciendo juntos. Y eso vale más que cualquier perfección.\n\nFeliz aniversario, amor de mi vida. 💖\n\nVamos por muchos meses, muchos años y muchísimos recuerdos más.\n\nContigo, siempre. 🌹\n\nTe amo muchísimo. ❤️💌`;
+
+    async function startExperience() {
+        document.getElementById('audio').play();
+        transition('scene-intro', 'scene-counter');
+        
+        const start = new Date(2024, 3, 5);
+        const now = new Date();
+        const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        document.getElementById('timer-display').innerText = diff + " días juntos";
+        await new Promise(r => setTimeout(r, 4000));
+
+        transition('scene-counter', 'scene-film');
+        for(let i=1; i<=20; i++) {
+            document.getElementById('cinematic-photo').src = `fotos/imagen${i}.jpg`;
+            document.getElementById('film-caption').innerText = captions[i-1];
+            await new Promise(r => setTimeout(r, 5000));
+        }
+
+        transition('scene-film', 'scene-letter');
+        let i = 0;
+        const textEl = document.getElementById('letter-text');
+        for(let char of carta) {
+            textEl.innerText += char;
+            await new Promise(r => setTimeout(r, 30));
+        }
+        await new Promise(r => setTimeout(r, 3000));
+
+        transition('scene-letter', 'scene-end');
+        document.getElementById('end-subtitle').innerHTML = "Gracias por estos años.<br>Gracias por elegirme cada día.<br>Arturo ❤️";
+        await new Promise(r => setTimeout(r, 5000));
+        
+        document.getElementById('end-subtitle').innerHTML = '"Si pudiera volver al 5 de abril del 2024..."<br><br>"volvería a enamorarme de ti."<br><br>"una y mil veces más."<br><br>"Porque mi lugar favorito siempre será contigo."';
+    }
+
+    function transition(outId, inId) {
+        document.getElementById(outId).classList.remove('active');
+        document.getElementById(inId).classList.add('active');
+    }
+</script>
+</body>
+</html>
